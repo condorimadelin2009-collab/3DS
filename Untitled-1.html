@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exercícios CSS + JS</title>
+
+<style>
+/* 1. CORES E FUNDO */
+body {
+    background-color: lightblue;
+    margin: 0;
+    font-family: Arial;
+}
+
+/* Título e parágrafo */
+h1 {
+    color: darkblue;
+}
+p {
+    color: rgb(9, 205, 219);
+}
+
+/* 2. CENTRALIZAÇÃO */
+.centralizado {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* 3. BOX MODEL */
+.box {
+    width: 100px;
+    height: 100px;
+    background-color: white;
+    border: 5px solid black;
+    padding: 20px;
+    margin: 20px;
+}
+
+/* 4. BOTÃO */
+.botao {
+    background-color: blue;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+.botao:hover {
+    background-color: darkblue;
+}
+
+/* 5. FLEXBOX */
+.flex-container {
+    display: flex;
+    gap: 10px;
+}
+.caixa {
+    background-color: rgba(150, 22, 22, 0.845);
+    padding: 20px;
+}
+
+/* 6. LAYOUT */
+header {
+    background-color: rgb(128, 85, 235);
+    padding: 10px;
+}
+main {
+    background-color: rgb(250, 192, 220);
+    padding: 10px;
+}
+footer {
+    background-color: rgb(255, 173, 173);
+    padding: 10px;
+}
+
+/* 7. RESPONSIVIDADE */
+@media (max-width: 600px) {
+    body {
+        background-color: lightcoral;
+    }
+}
+
+/* DARK MODE */
+.dark {
+    background-color: black;
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<header>Header</header>
+
+<main>
+
+<h1>Título colorido</h1>
+<p id="texto">Parágrafo com cor diferente</p>
+
+<!-- 2 CENTRALIZAÇÃO -->
+<div class="centralizado">
+    <p>Texto centralizado</p>
+</div>
+
+<!-- 3 BOX MODEL -->
+<div class="box">Box Model</div>
+
+<!-- 4 BOTÃO -->
+<button class="botao" onclick="alerta()">Clique aqui</button>
+
+<!-- 5 FLEXBOX -->
+<div class="flex-container">
+    <div class="caixa">1</div>
+    <div class="caixa">2</div>
+    <div class="caixa">3</div>
+</div>
+
+<hr>
+
+<!-- 9 MUDAR TEXTO -->
+<button onclick="mudarTexto()">Mudar texto</button>
+<!-- 10 ENTRADA -->
+<button onclick="pedirNome()">Digite seu nome</button>
+<p id="nome"></p>
+
+<!-- 11 CONTADOR -->
+<p id="contador">0</p>
+<button onclick="contar()">Aumentar</button>
+
+<!-- 12 TROCAR COR -->
+<button onclick="trocarCor()">Trocar cor</button>
+<!-- 13 IDADE -->
+<button onclick="verificarIdade()">Verificar idade</button>
+
+
+<hr>
+
+<!-- 14 BOTÃO INTERATIVO -->
+<button id="toggleBtn" onclick="toggleCor()">Botão interativo</button>
+
+<!-- 15 DARK MODE -->
+<button onclick="darkMode()">Modo escuro</button>
+
+<!-- 16 MOSTRAR/ESCONDER -->
+<button onclick="toggleDiv()">Mostrar/Esconder</button>
+<div id="minhaDiv">Olá!</div>
+
+<input type="text" id="campoNome" placeholder="Digite seu nome">
+<button onclick="validar()">Validar</button>
+<p id="erro"></p>
+
+
+<input type="number" id="n1">
+<input type="number" id="n2">
+<button onclick="somar()">Somar</button>
+<p id="resultado"></p>
+
+<hr>
+
+<h3>Login</h3>
+<input type="text" id="user" placeholder="Usuário">
+<input type="password" id="senha" placeholder="Senha">
+<button onclick="login()">Entrar</button>
+<p id="msgLogin"></p>
+
+</main>
+
+<footer>Footer</footer>
+
+<script>
+
+function alerta() {
+    alert("Você clicou!");
+}
+
+function mudarTexto() {
+    document.getElementById("texto").innerText = "Texto alterado!";
+}
+
+function pedirNome() {
+    let nome = prompt("Digite seu nome:");
+    document.getElementById("nome").innerText = nome;
+}
+
+let num = 0;
+function contar() {
+    num++;
+    document.getElementById("contador").innerText = num;
+}
+
+// 12 TROCAR COR
+function trocarCor() {
+    document.body.style.backgroundColor = rgb(128, 85, 235);
+}
+
+function verificarIdade() {
+    let idade = prompt("Digite sua idade:");
+    if (idade >= 18) {
+        alert("Maior de idade");
+    } else {
+        alert("Menor de idade");
+    }
+}
+
+let ativo = false;
+function toggleCor() {
+    let btn = document.getElementById("toggleBtn");
+    ativo = !ativo;
+    btn.style.backgroundColor = ativo ? "blue" : "gray";
+}
+
+function darkMode() {
+    document.body.classList.toggle("dark");
+}
+
+function toggleDiv() {
+    let div = document.getElementById("minhaDiv");
+    div.style.display = (div.style.display === "none") ? "block" : "none";
+}
+
+function validar() {
+    let nome = document.getElementById("campoNome").value;
+    if (nome === "") {
+        document.getElementById("erro").innerText = "Campo vazio!";
+    } else {
+        document.getElementById("erro").innerText = "";
+    }
+}
+
+function somar() {
+    let n1 = Number(document.getElementById("n1").value);
+    let n2 = Number(document.getElementById("n2").value);
+    document.getElementById("resultado").innerText = n1 + n2;
+}
+
+function login() {
+    let user = document.getElementById("user").value;
+    let senha = document.getElementById("senha").value;
+
+    if (user === "" || senha === "") {
+        document.getElementById("msgLogin").innerText = "Preencha todos os campos!";
+    } else {
+        document.getElementById("msgLogin").innerText = "Login realizado com sucesso!";
+    }
+}
+</script>
+
+</body>
+</html>
